@@ -155,9 +155,13 @@ main,.site-footer{position:relative;z-index:2}
 .deck-3 .dc{aspect-ratio:1/1}
 
 /* pompeiane: 2 righe da 2 foto, grandi e intere (nessun ritaglio) */
-.deck.deck-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.9rem,2vw,1.6rem);padding:2.4rem 0 2.8rem}
+.deck.deck-grid{display:flex;flex-wrap:wrap;gap:clamp(.9rem,2vw,1.6rem);padding:2.4rem 0 2.8rem}
 .deck.deck-grid .dc,.deck.deck-grid:hover .dc{width:100%;aspect-ratio:auto;transform:none;transition:transform .5s var(--ease),box-shadow .4s}
 .deck.deck-grid .dc img{height:auto}
+.deck.deck-grid .dc:nth-child(-n+2){flex:1 1 calc(50% - 1rem)}
+/* seconda riga: la 4ª foto è ritagliata, larghezze in proporzione così le due foto hanno la stessa altezza */
+.deck.deck-grid .dc:nth-child(3){flex:2.219 1 0}
+.deck.deck-grid .dc:nth-child(4){flex:1.447 1 0}
 .deck.deck-grid .dc:hover,.deck.deck-grid:hover .dc:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(0,0,0,.7),0 0 0 1px var(--red-b)}
 
 /* ============ SU MISURA / HOTSPOT ============ */
@@ -199,7 +203,7 @@ main,.site-footer{position:relative;z-index:2}
 .mat-zinc{background:radial-gradient(circle at 22% 30%,rgba(255,255,255,.55),transparent 18%),radial-gradient(circle at 70% 60%,rgba(255,255,255,.35),transparent 22%),radial-gradient(circle at 45% 85%,rgba(255,255,255,.3),transparent 16%),linear-gradient(135deg,#aab0b5,#6b7278 55%,#9aa0a5)}
 .mat-corten{background:url(../img/corten.jpg) 30% 40%/900px auto}
 .mat-iron{background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px),linear-gradient(180deg,#34353a,#1b1c1f)}
-.mat-sheet{background:radial-gradient(circle,#0a0a0b 0 4px,transparent 4.5px) 0 0/22px 22px,linear-gradient(135deg,#9ea4a9,#656b71)}
+.mat-sheet{background:url(../img/lamiera.jpg) center/cover}
 .mat-screw{display:flex;align-items:center;justify-content:space-evenly;background:linear-gradient(180deg,#2a2b2f,#141517)}
 .mat-screw i{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9dde0,#7d848a 60%,#4b5055);position:relative;box-shadow:0 4px 10px rgba(0,0,0,.6)}
 .mat-screw i::before{content:"";position:absolute;left:12px;right:12px;top:50%;height:5px;margin-top:-2.5px;background:#2a2d30;border-radius:2px}
@@ -287,7 +291,7 @@ main,.site-footer{position:relative;z-index:2}
 }
 @media (max-width:760px){
   .deck-3{--w:100%}
-  .deck.deck-grid{grid-template-columns:1fr}
+  .deck.deck-grid{display:grid;grid-template-columns:1fr}
   .deck.deck-grid .dc,.deck.deck-grid:hover .dc{transform:none}
   .deck-3 .dc:nth-child(3){grid-column:1/-1;aspect-ratio:16/9}
   /* su mobile le foto sono sempre aperte, in griglia 2x2 con lieve rotazione */
@@ -295,6 +299,7 @@ main,.site-footer{position:relative;z-index:2}
   .dc{width:100%;transform:rotate(var(--r1));transition:box-shadow .4s}
   .deck:hover .dc,.deck.is-open .dc{transform:rotate(var(--r1))}
   .deck.is-open .dc:hover,.deck:hover .dc:hover{transform:rotate(var(--r1))}
+  .deck-trio .dc:nth-child(3){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
   .mat-wide{grid-column:span 2}
   .form{grid-template-columns:1fr}
   .contatti li{grid-template-columns:6rem 1fr}
