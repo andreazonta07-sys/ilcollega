@@ -214,6 +214,17 @@
       if (tb) { bars.splice(bars.indexOf(tb), 1); if (tb.el.parentNode) tb.el.parentNode.removeChild(tb.el); }
     }
 
+    /* sezione "Cura del dettaglio": nessuna sbarra dietro titolo e testo, si leggevano male. Tolte a fine generazione, così il resto dello sfondo non cambia */
+    var det = $('#sumisura .detail-row');
+    if (det) {
+      var dr = det.getBoundingClientRect(), dTop = dr.top - pr.top - 60, dBot = dr.bottom - pr.top + 60;
+      bars = bars.filter(function (b) {
+        var over = b.y > 0 && b.y < dBot && b.y + b.th > dTop;
+        if (over && b.el.parentNode) b.el.parentNode.removeChild(b.el);
+        return !over;
+      });
+    }
+
     /* stato iniziale (sempre via GSAP, mai via CSS) */
     if (hasGsap && !reduce) {
       bars.forEach(function (b) { gsap.set(b.el, { xPercent: b.side === 'l' ? -102 : 102 }); });
