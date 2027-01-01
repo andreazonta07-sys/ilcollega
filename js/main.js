@@ -511,6 +511,10 @@
   dots.forEach(function (dot) {
     dot.addEventListener('click', function (e) {
       e.stopPropagation();
+      if (window.matchMedia('(max-width:980px), (hover:none)').matches) {
+        openLb([{ src: dot.getAttribute('data-detail'), alt: dot.getAttribute('data-title'), cap: dot.getAttribute('data-text') }], 0);
+        return;
+      }
       var was = dot.classList.contains('is-pinned');
       unpin();
       if (!was) dot.classList.add('is-pinned');
